@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <meta name="theme-color" content="#071f32">
+  <title>The Secret Treasure Map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=single-return-20">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Home"><span class="brand-crest">☠</span><span class="brand-name">Pirates of the Lost Map</span></a>
+    <nav class="main-nav"><button type="button" id="gamesNav">🎮 <span>Games</span></button><button type="button" id="progressNav">🗺 <span>Progress</span></button><button type="button" id="howNav">❔ <span>How to Play</span></button></nav>
+    <div class="top-actions">
+      <div class="coin-bank"><span>★</span><b id="coinTotal">0</b></div>
+      <button class="round-btn" id="soundBtn" aria-label="Mute sound">🔊</button>
+      <button class="player" id="profileBtn"><span id="playerAvatar">🏴‍☠️</span><b id="playerLabel">Profile</b></button>
+    </div>
+  </header>
+
+  <main class="home" id="homeScreen">
+    <section class="intro" id="progress">
+      <h1><span>The Secret</span> Treasure Map</h1>
+      <p class="lead">Complete the quests, collect the map, and find the treasure!</p>
+      <div class="progress-row">
+        <div class="progress-sign"><span>🧭</span><b>MAP<br>PROGRESS</b></div>
+        <div class="map-progress">
+          <div class="map-piece" data-piece="0">Ⅰ<span>Fragment 1</span></div>
+          <div class="map-piece" data-piece="1">Ⅱ<span>Fragment 2</span></div>
+          <div class="map-piece" data-piece="2">Ⅲ<span>Fragment 3</span></div>
+          <div class="map-trail">〰 ❌ <span>🧰</span></div>
+        </div>
+      </div>
+      <p class="progress-copy" id="progressCopy">0 of 3 map fragments found</p>
+    </section>
+    <section class="game-cards" id="gameCards" aria-label="Games"></section>
+  </main>
+
+  <dialog id="profileDialog" class="profile-dialog">
+    <form id="profileForm" class="profile-card">
+      <div class="profile-flag">☠</div>
+      <p class="kicker">Welcome aboard</p>
+      <h2>Begin Your Adventure</h2>
+      <label>Enter your name
+        <input id="nameInput" required minlength="2" maxlength="16" autocomplete="off" placeholder="Captain name">
+      </label>
+      <fieldset>
+        <legend>Choose your avatar</legend>
+        <div class="avatars" id="avatars"></div>
+      </fieldset>
+      <button class="gold-btn" type="submit">Start Adventure <span>→</span></button>
+    </form>
+  </dialog>
+
+  <section id="gameScreen" class="game-screen" hidden>
+    <header class="game-bar">
+      <button class="back-btn" id="backBtn">← Map</button>
+      <div><span id="gameIcon">☠</span><b id="gameTitle">Game</b></div>
+      <div class="game-stats" id="gameStats"></div>
+      <button class="round-btn" id="gameSoundBtn" aria-label="Mute sound">🔊</button>
+    </header>
+    <div id="gameStage" class="game-stage"></div>
+  </section>
+
+  <dialog id="resultDialog" class="result-dialog"><div id="resultContent"></div></dialog>
+  <dialog id="howDialog" class="how-dialog">
+    <div class="how-card">
+      <button class="how-close" id="howClose" aria-label="Close">×</button>
+      <p class="kicker">Captain's Guide</p>
+      <h2>How to Play</h2>
+      <p class="how-intro">Complete all three pirate challenges to rebuild the Secret Treasure Map.</p>
+      <div class="how-steps">
+        <article><b>1</b><div><h3>Choose a Game</h3><p>Open a game card and follow its mission instructions.</p></div></article>
+        <article><b>2</b><div><h3>Master Past Simple</h3><p>Practise irregular verbs, affirmative and negative sentences, and questions with Did.</p></div></article>
+        <article><b>3</b><div><h3>Collect Map Fragments</h3><p>Win each game to unlock one part of the treasure map.</p></div></article>
+        <article><b>4</b><div><h3>Find the Treasure</h3><p>Join all three fragments and reveal the final treasure.</p></div></article>
+      </div>
+      <button class="gold-btn" id="howStart">Choose a Game</button>
+    </div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js?v=single-return-20"></script>
+</body>
+</html>
