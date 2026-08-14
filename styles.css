@@ -85,3 +85,54 @@ body{background:#061721}.topbar{height:68px;background:linear-gradient(#20140e,#
 
 /* Stable avatar selection */
 .avatar{position:relative;background-image:url('assets/avatar-portraits-v2.png')!important;background-position:var(--avatar-pos) center!important;background-size:500% auto!important;background-color:#08283b!important}.avatar.selected{background-image:url('assets/avatar-portraits-v2.png')!important;background-position:var(--avatar-pos) center!important;transform:translateY(-3px) scale(1.07);border-color:#18d4d1;box-shadow:0 0 0 4px #d6fff5,0 0 22px #10c9cb,0 8px 15px #321a0d88}.avatar.selected:after{content:'✓';position:absolute;right:-3px;bottom:-2px;width:22px;height:22px;display:grid;place-items:center;border:2px solid #fff3c8;border-radius:50%;background:#078e88;color:white;font:bold 13px Nunito;box-shadow:0 2px 6px #0008}
+
+/* Readable storefront typography: keep the ornate face for the hero and brand only. */
+.main-nav button,
+.card-info h2,
+.play-btn,
+.skill-tag{
+  font-family:'Roboto Slab',Georgia,serif;
+  font-weight:800;
+}
+.main-nav button{font-size:17px;letter-spacing:.15px}
+.card-info h2{letter-spacing:.2px;line-height:1.12}
+.skill-tag{letter-spacing:.35px}
+.play-btn{letter-spacing:.25px}
+
+/* Clear, dimensional hero title with enough breathing room between both lines. */
+.intro h1{
+  max-width:980px;
+  margin:0 auto 12px;
+  font-family:'Roboto Slab',Georgia,serif;
+  font-size:clamp(42px,4.25vw,68px);
+  font-weight:800;
+  line-height:1.02;
+  letter-spacing:.01em;
+  text-transform:uppercase;
+  color:#f7e3b3;
+  background:linear-gradient(180deg,#fff9df 5%,#edc982 48%,#bd7c38 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  -webkit-text-stroke:1px #35170a;
+  text-shadow:none;
+  filter:drop-shadow(0 2px 0 #6f3a16) drop-shadow(0 5px 0 #271006) drop-shadow(0 9px 7px #000b);
+}
+.lead{
+  margin:0 0 13px;
+  font-family:Nunito,sans-serif;
+  font-size:clamp(13px,1.05vw,17px);
+  font-weight:900;
+  line-height:1.35;
+  letter-spacing:.02em;
+  color:#ffe09a;
+  text-shadow:0 2px 2px #000,0 0 8px #000;
+}
+@media(max-height:760px) and (min-width:901px){
+  .intro h1{font-size:clamp(40px,4vw,58px);margin-bottom:9px}
+  .lead{font-size:13px;margin-bottom:8px}
+}
+@media(max-width:650px){
+  .intro h1{font-size:clamp(36px,11vw,52px);line-height:1.06;margin-bottom:10px}
+  .lead{font-size:13px;line-height:1.4;padding-inline:8px}
+}
